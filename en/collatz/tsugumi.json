@@ -1,5 +1,4 @@
 {
-  "formatVersion": 1,
   "name": "Collatz (C++ / Python / Julia / R)",
   "nixPath": [
     {
