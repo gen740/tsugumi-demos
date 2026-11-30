@@ -8,4 +8,4 @@ $$\tilde h_w(f) = \frac{\tilde h(f)}{\sqrt{S_n(f)}}$$
 
 Just before the merger, the gravitational wave's frequency rises as $f \propto (t_c - t)^{-3/8}$ (the chirp).
 
-Change the pass band of **whiten** (f_low, f_high) and rerun just that Card.
+Change the pass band of **whiten** (f_low, f_high) and rerun just that Card to try it quickly. That run reuses the saved download and is a check, not a settled trial: run the whole Workflow from its start Card to settle the result.
