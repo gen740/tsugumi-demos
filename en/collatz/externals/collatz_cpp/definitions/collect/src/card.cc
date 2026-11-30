@@ -10,7 +10,7 @@ static auto arrival_value(const Card::Inputs& inputs) -> uint64_t {
   }, inputs.arrival);
 }
 
-// This Card sets reuseWorker: true, so the worker stays across invocations and runs; each run starts empty.
+// This Card sets reuseWorker: true, so one worker serves its invocations within a run and `values` collects the sequence. Each run starts with a fresh worker.
 static std::vector<uint64_t> values;
 
 auto run(const Card::Inputs& inputs) -> Card::Output {
