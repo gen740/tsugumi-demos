@@ -1,6 +1,6 @@
 # Tsugumi demos
 
-Demo projects for [Tsugumi](https://github.com/gen740/Tsugumi), in English (`en/`) and Japanese (`ja/`). Each directory under `en/` and `ja/` is a complete Tsugumi project: open it in the Mac app or `tsugumi web`. `en/index.json` and `ja/index.json` list the demos with their titles and descriptions, and `reference/` holds reference material the demos share.
+Demo projects for [Tsugumi](https://github.com/gen740/Tsugumi), in English (`en/`) and Japanese (`ja/`). Each directory under `en/` and `ja/` is a complete Tsugumi project: open it in the Mac app or `tsugumi web`. `en/index.json` and `ja/index.json` list the demos with their titles and descriptions. The Agent's references (how to write Cards, Card settings, project files) are served by the Tsugumi host, not kept here.
 
 The English and Japanese copies match: change both.
 
