@@ -1,7 +1,11 @@
 {
   "type": "code",
   "symbol": "chevron.left.forwardslash.chevron.right",
-  "inputs": [],
+  "inputs": [
+    {
+      "name": "start"
+    }
+  ],
   "maxRuns": 1,
   "reuseWorker": true,
   "timeoutSeconds": 0,

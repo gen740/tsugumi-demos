@@ -23,10 +23,24 @@
   "canvas": {
     "cards": [
       {
+        "id": "start"
+      },
+      {
         "id": "cloud"
       }
     ],
-    "connections": []
+    "connections": [
+      {
+        "from": {
+          "card": "start",
+          "port": "out"
+        },
+        "to": {
+          "card": "cloud",
+          "port": "start"
+        }
+      }
+    ]
   },
   "runWorkerLimit": 4096,
   "maxConcurrency": 4,
