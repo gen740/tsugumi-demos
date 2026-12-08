@@ -1,9 +1,9 @@
 #include "card.hh"
 
-#include <algorithm>
 #include <bit>
 #include <cmath>
-#include <cstring>
+#include <cstdint>
+#include <fstream>
 #include <limits>
 #include <numbers>
 #include <random>
@@ -11,24 +11,13 @@
 #include <vector>
 
 namespace {
-
 struct Point {
   float x, y, z;
   uint32_t rgba;
 };
-
-struct ChunkHeader {
-  uint32_t flags;
-  uint32_t count;
-};
-
-static_assert(sizeof(Point) == 16 && sizeof(ChunkHeader) == 8);
-static_assert(std::endian::native == std::endian::little &&
+static_assert(sizeof(Point) == 16 && std::endian::native == std::endian::little &&
               std::numeric_limits<float>::is_iec559);
 constexpr int64_t kMaxPoints = 2'000'000;
-constexpr size_t kChunkBytes = 1u << 20;
-constexpr size_t kPointsPerChunk =
-    (kChunkBytes - sizeof(ChunkHeader)) / sizeof(Point);
 
 auto make_cloud(int64_t count, uint32_t seed) -> std::vector<Point> {
   std::mt19937 rng(seed);
@@ -57,23 +46,6 @@ auto make_cloud(int64_t count, uint32_t seed) -> std::vector<Point> {
   return points;
 }
 
-auto send_cloud(const tsugumi_view_session& session,
-                const std::vector<Point>& points) -> void {
-  std::vector<uint8_t> bytes(kChunkBytes);
-  for (size_t offset = 0; offset < points.size(); offset += kPointsPerChunk) {
-    const auto count = std::min(kPointsPerChunk, points.size() - offset);
-    const ChunkHeader header{offset == 0 ? 1u : 0u,
-                             static_cast<uint32_t>(count)};
-    const auto payload = count * sizeof(Point);
-    std::memcpy(bytes.data(), &header, sizeof(header));
-    std::memcpy(bytes.data() + sizeof(header), points.data() + offset, payload);
-    if (card::display::send_raw(
-            session, {bytes.data(), sizeof(header) + payload}) != 0) {
-      throw std::runtime_error("Could not send the point cloud");
-    }
-  }
-}
-
 }  // namespace
 
 auto run(const Card::Inputs&) -> Card::Output {
@@ -81,11 +53,13 @@ auto run(const Card::Inputs&) -> Card::Output {
   if (count < 1 || count > kMaxPoints) {
     throw std::invalid_argument("count must be between 1 and 2000000");
   }
-  // These parameters belong to the build. A changed build starts a new worker.
-  static const auto points =
-      make_cloud(count, static_cast<uint32_t>(Card::params.seed));
-  const auto opened =
-      card::display::view_open("points", TSUGUMI_VIEW_WINDOW, 0, 960, 720);
-  send_cloud(opened.session, points);
-  return {};
+  const auto points = make_cloud(count, static_cast<uint32_t>(Card::params.seed));
+  auto [artifact, directory] = card::Artifact::dir(true);
+  std::ofstream file(directory / "points.bin", std::ios::binary);
+  file.exceptions(std::ios::failbit | std::ios::badbit);
+  file.write(reinterpret_cast<const char*>(points.data()), points.size() * sizeof(Point));
+  file.close();
+  Card::Output output;
+  output.points = std::move(artifact);
+  return output;
 }

@@ -1,4 +1,4 @@
 ---
 title: cloud
-description: シードからトーラス結び目の点群を生成し、GPU ビューへ送る。
+description: シードから座標と色を生成して保存する。
 ---

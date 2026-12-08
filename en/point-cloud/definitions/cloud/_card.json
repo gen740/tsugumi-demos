@@ -7,11 +7,11 @@
     }
   ],
   "maxRuns": 1,
-  "reuseWorker": true,
+  "reuseWorker": false,
   "timeoutSeconds": 0,
   "buildTimeoutSeconds": 0,
   "recordLogs": "project",
-  "recordIO": "project",
+  "recordIO": "on",
   "sandbox": {
     "filesystem": true,
     "pid": true,

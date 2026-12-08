@@ -11,7 +11,7 @@
   "timeoutSeconds": 0,
   "buildTimeoutSeconds": 0,
   "recordLogs": "project",
-  "recordIO": "project",
+  "recordIO": "off",
   "sandbox": {
     "filesystem": true,
     "pid": true,

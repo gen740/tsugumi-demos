@@ -1,4 +1,5 @@
-namespace point_cloud;
+include "tsugumi/artifact.fbs";
 
-table Outputs {}
+namespace point_cloud;
+table Outputs { points:tsugumi.Artifact (required); }
 root_type Outputs;

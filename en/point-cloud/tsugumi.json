@@ -27,6 +27,9 @@
       },
       {
         "id": "cloud"
+      },
+      {
+        "id": "viewer"
       }
     ],
     "connections": [
@@ -38,6 +41,16 @@
         "to": {
           "card": "cloud",
           "port": "start"
+        }
+      },
+      {
+        "from": {
+          "card": "cloud",
+          "port": "points"
+        },
+        "to": {
+          "card": "viewer",
+          "port": "points"
         }
       }
     ]

@@ -36,6 +36,9 @@
       },
       {
         "id": "archive"
+      },
+      {
+        "id": "preview"
       }
     ],
     "connections": [
@@ -77,6 +80,16 @@
         "to": {
           "card": "generate",
           "port": "start"
+        }
+      },
+      {
+        "from": {
+          "card": "render",
+          "port": "report"
+        },
+        "to": {
+          "card": "preview",
+          "port": "report"
         }
       }
     ]

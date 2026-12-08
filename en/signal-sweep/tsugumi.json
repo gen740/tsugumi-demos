@@ -33,6 +33,9 @@
       },
       {
         "id": "summary"
+      },
+      {
+        "id": "preview"
       }
     ],
     "connections": [
@@ -64,6 +67,16 @@
         "to": {
           "card": "summary",
           "port": "results"
+        }
+      },
+      {
+        "from": {
+          "card": "summary",
+          "port": "out"
+        },
+        "to": {
+          "card": "preview",
+          "port": "summary"
         }
       }
     ]
