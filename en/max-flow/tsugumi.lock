@@ -9,8 +9,8 @@
     {
       "name": "tsugumi-kit",
       "url": "github:gen740/tsugumi-kit/main",
-      "rev": "dc4eb42abbeb9f18630dfae4db4d219ad22ea36c",
-      "narHash": "sha256-XFSjECRgU0+vtkZ3gWV74TW+smXjycL4GoPt+VVDjg0="
+      "rev": "9364747dd401974975a56f170fb24be8abffdde8",
+      "narHash": "sha256-JeddU9Gery9Pb7YNeA1m4Joc6QpVvi2IHPfPOxIEHrU="
     }
   ]
 }
